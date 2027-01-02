@@ -1,0 +1,45 @@
+name: AgentFlow full-stack verification
+on:
+  push:
+    paths: ['agentflow-platform/**', '.github/workflows/agentflow-platform.yml']
+  pull_request:
+    paths: ['agentflow-platform/**', '.github/workflows/agentflow-platform.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: agentflow-platform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: agentflow-platform/frontend/package-lock.json
+      - run: pip install -r backend/requirements.txt
+      - run: PYTHONPATH=backend pytest -q backend/tests/test_graph.py
+      - run: cd frontend && npm ci && npm run build
+      - run: docker compose up --build -d --wait
+      - run: docker compose exec -T -e INTEGRATION=1 api pytest -q tests/test_integration.py
+      - run: E2E=1 PYTHONPATH=backend pytest -q backend/tests/test_http.py
+      - if: failure()
+        run: docker compose logs --no-color --tail 100
+      - if: always()
+        run: docker compose down -v
+  cloud-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cfn-lint
+      - run: cfn-lint agentflow-platform/infra/aws/template.yaml

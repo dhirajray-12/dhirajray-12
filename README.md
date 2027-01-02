@@ -13,6 +13,8 @@ I work on the parts of a product where a small mistake becomes a production inci
 
 [Explore the interactive AI case study](https://dhirajray-12.github.io/dhirajray-12/ai/): CareerForge AI demonstrates retrieval-augmented generation, owner-scoped retrieval, structured model integration, LangGraph practice workflows and offline evaluation. The labelled 37-query evaluation measures 96.97% Recall@5 with variant fusion versus 81.82% with raw BM25 on a curated fictional corpus; five deliberately alias-only cases exercise the expansion dictionary. This is retrieval evidence, not a production or model-accuracy benchmark.
 
+**AgentFlow v2 — [full-stack implementation and AWS blueprint](agentflow-platform/)**. React/TypeScript, FastAPI, LangGraph, PostgreSQL + pgvector, Redis Streams, optional Ollama, read-only MCP, Docker Compose and CI. Local-first reference platform; AWS infrastructure is defined for later validation and has not been deployed. The public browser sandbox above stays independent.
+
 ## Production engineering
 
 | Problem | Engineering approach | Reported outcome |

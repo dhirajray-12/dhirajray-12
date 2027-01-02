@@ -1,0 +1,60 @@
+name: agentflow
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: agentflow
+      POSTGRES_USER: agentflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agentflow-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentflow -d agentflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment: &runtime
+      DATABASE_URL: postgresql://agentflow:${POSTGRES_PASSWORD:-agentflow-local-only}@db:5432/agentflow
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      EMBED_MODEL: ${EMBED_MODEL:-}
+      STATIC_DIR: /app/web
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  worker:
+    build: .
+    command: ["python","-m","agentflow.worker"]
+    environment: *runtime
+    depends_on:
+      api: {condition: service_healthy}
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["models"]
+    volumes:
+      - models:/root/.ollama
+volumes:
+  pgdata:
+  redisdata:
+  models:

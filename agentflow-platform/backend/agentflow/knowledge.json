@@ -1,0 +1,86 @@
+[
+  {
+    "id": "KB-101",
+    "title": "Subscription refunds",
+    "tags": "refund cancellation cancel charge reimbursement money back",
+    "body": "Monthly subscriptions qualify for a refund within 14 days of the initial payment. Refunds require an order reference and approval by a billing specialist. Never initiate a refund without approval.",
+    "intent": "refund"
+  },
+  {
+    "id": "KB-102",
+    "title": "Account access recovery",
+    "tags": "password login sign in locked access account reset recovery",
+    "body": "Use the password reset link on the sign-in page. If the email does not arrive, check spam and verify the registered email. Support must never request passwords or one-time codes.",
+    "intent": "access"
+  },
+  {
+    "id": "KB-103",
+    "title": "Duplicate charges",
+    "tags": "duplicate twice double charged billing payment invoice",
+    "body": "Duplicate charges should be investigated using the transaction reference. A billing specialist must verify both charges before any refund request is opened.",
+    "intent": "refund"
+  },
+  {
+    "id": "KB-104",
+    "title": "Order delivery and tracking",
+    "tags": "delivery shipping dispatch package parcel tracking shipment order",
+    "body": "Standard delivery takes 3–5 business days after dispatch. Open the order history and select Track shipment. A delayed or missing parcel can be escalated to logistics.",
+    "intent": "delivery"
+  },
+  {
+    "id": "KB-105",
+    "title": "Service availability",
+    "tags": "outage error unavailable down incident status 503",
+    "body": "Check the public status page first. If the service is degraded, record the affected feature, error message and approximate start time. Escalate recurring issues to technical support.",
+    "intent": "incident"
+  },
+  {
+    "id": "KB-106",
+    "title": "Cancellation and plan changes",
+    "tags": "plan upgrade downgrade cancel subscription renew pricing",
+    "body": "Plans can be changed from Billing settings. Cancellation stops the next renewal; the current period remains active. For refunds, follow the subscription refund procedure.",
+    "intent": "plan"
+  },
+  {
+    "id": "KB-107",
+    "title": "Personal data requests",
+    "tags": "privacy delete erase data export gdpr personal information",
+    "body": "Requests to export or delete personal data require verified identity and privacy-team review. Do not include sensitive personal information in the support transcript.",
+    "intent": "privacy"
+  },
+  {
+    "id": "KB-108",
+    "title": "Invoice copies",
+    "tags": "receipt invoice tax gst billing copy download",
+    "body": "Download invoices from Billing → Invoice history. If an invoice is missing, submit its month and order reference to support. Never share card details.",
+    "intent": "invoice"
+  },
+  {
+    "id": "KB-109",
+    "title": "Changing the delivery address",
+    "tags": "address shipping change delivery location",
+    "body": "Delivery addresses can be changed before dispatch. Once dispatched, contact logistics. A support agent must verify control of the order before changing the address.",
+    "intent": "address"
+  },
+  {
+    "id": "KB-110",
+    "title": "Two-factor authentication",
+    "tags": "2fa mfa verification authenticator code authentication",
+    "body": "Use your authenticator or saved recovery code. If neither is available, request account recovery through the official support channel. Never disclose an active verification code.",
+    "intent": "access"
+  },
+  {
+    "id": "KB-111",
+    "title": "Usage limits",
+    "tags": "quota limit usage credits rate throttled 429",
+    "body": "Usage limits reset at the beginning of the billing period. Review plan usage before upgrading. If requests receive rate-limit errors, wait before retrying.",
+    "intent": "plan"
+  },
+  {
+    "id": "KB-112",
+    "title": "Damaged orders",
+    "tags": "damaged broken defective replacement return item",
+    "body": "Report a damaged item within seven days of delivery. Provide the order reference and a description. Logistics reviews replacement or return eligibility.",
+    "intent": "delivery"
+  }
+]

@@ -1,0 +1,479 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AgentFlow AWS reference environment. Validate only unless explicitly approved; resources incur AWS
+  charges.
+Parameters:
+  ImageUri:
+    Type: String
+    Description: Immutable ECR image URI including @sha256 digest
+    AllowedPattern: .+@sha256:[a-f0-9]{64}
+  CertificateArn:
+    Type: String
+    Description: Existing ACM certificate ARN for the website custom domain
+    AllowedPattern: arn:[^:]+:acm:[^:]+:[0-9]{12}:certificate/.+
+  ApiDesiredCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 4
+  WorkerDesiredCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 4
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.40.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId:
+        Ref: Vpc
+      InternetGatewayId:
+        Ref: InternetGateway
+  PublicA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      CidrBlock: 10.40.1.0/24
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+  PublicB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      CidrBlock: 10.40.2.0/24
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+  PrivateA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      CidrBlock: 10.40.11.0/24
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+  PrivateB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      CidrBlock: 10.40.12.0/24
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+  PublicRoutes:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId:
+        Ref: PublicRoutes
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: InternetGateway
+  PublicARoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: PublicA
+      RouteTableId:
+        Ref: PublicRoutes
+  PublicBRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: PublicB
+      RouteTableId:
+        Ref: PublicRoutes
+  LoadBalancerSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTPS ingress only
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 443
+        ToPort: 443
+        CidrIp: 0.0.0.0/0
+  TaskSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Only ALB may reach the API task port
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 8000
+        ToPort: 8000
+        SourceSecurityGroupId:
+          Ref: LoadBalancerSG
+  DbSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL from ECS tasks only
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 5432
+        ToPort: 5432
+        SourceSecurityGroupId:
+          Ref: TaskSG
+  RedisSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Redis TLS from ECS tasks only
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 6379
+        ToPort: 6379
+        SourceSecurityGroupId:
+          Ref: TaskSG
+  DbSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        PasswordLength: 40
+        ExcludePunctuation: true
+  RedisSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        PasswordLength: 40
+        ExcludePunctuation: true
+  DbSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Isolated data subnets
+      SubnetIds:
+      - Ref: PrivateA
+      - Ref: PrivateB
+  Db:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      DBInstanceClass: db.t4g.micro
+      Engine: postgres
+      EngineVersion: '16'
+      DBName: agentflow
+      MasterUsername: agentflow
+      MasterUserPassword:
+        Fn::Sub: '{{resolve:secretsmanager:${DbSecret}:SecretString}}'
+      DBSubnetGroupName:
+        Ref: DbSubnets
+      VPCSecurityGroups:
+      - Ref: DbSG
+      AllocatedStorage: '20'
+      StorageType: gp3
+      StorageEncrypted: true
+      PubliclyAccessible: false
+      BackupRetentionPeriod: 7
+      DeletionProtection: true
+      MultiAZ: false
+  CacheSubnets:
+    Type: AWS::ElastiCache::SubnetGroup
+    Properties:
+      Description: Isolated cache subnets
+      SubnetIds:
+      - Ref: PrivateA
+      - Ref: PrivateB
+  Cache:
+    Type: AWS::ElastiCache::ReplicationGroup
+    Properties:
+      ReplicationGroupDescription: AgentFlow durable Redis Streams
+      Engine: redis
+      CacheNodeType: cache.t4g.micro
+      NumCacheClusters: 1
+      AutomaticFailoverEnabled: false
+      CacheSubnetGroupName:
+        Ref: CacheSubnets
+      SecurityGroupIds:
+      - Ref: RedisSG
+      AtRestEncryptionEnabled: true
+      TransitEncryptionEnabled: true
+      AuthToken:
+        Fn::Sub: '{{resolve:secretsmanager:${RedisSecret}:SecretString}}'
+      SnapshotRetentionLimit: 3
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterSettings:
+      - Name: containerInsights
+        Value: enabled
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ecs-tasks.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+      Policies:
+      - PolicyName: ReadOnlyRuntimeSecrets
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: secretsmanager:GetSecretValue
+            Resource:
+            - Ref: DbSecret
+            - Ref: RedisSecret
+  ApiDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      RequiresCompatibilities:
+      - FARGATE
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn:
+        Fn::GetAtt: ExecutionRole.Arn
+      ContainerDefinitions:
+      - Name: api
+        Image:
+          Ref: ImageUri
+        Essential: true
+        PortMappings:
+        - ContainerPort: 8000
+          Protocol: tcp
+        Environment:
+        - Name: DB_HOST
+          Value:
+            Fn::GetAtt: Db.Endpoint.Address
+        - Name: DB_SSLMODE
+          Value: require
+        - Name: REDIS_HOST
+          Value:
+            Fn::GetAtt: Cache.PrimaryEndPoint.Address
+        - Name: REDIS_TLS
+          Value: '1'
+        - Name: STATIC_DIR
+          Value: /app/web
+        Secrets:
+        - Name: DB_PASSWORD
+          ValueFrom:
+            Ref: DbSecret
+        - Name: REDIS_PASSWORD
+          ValueFrom:
+            Ref: RedisSecret
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-group:
+              Ref: Logs
+            awslogs-region:
+              Ref: AWS::Region
+            awslogs-stream-prefix: api
+        HealthCheck:
+          Command:
+          - CMD-SHELL
+          - python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health',timeout=4)"
+          Interval: 30
+          Timeout: 5
+          Retries: 3
+          StartPeriod: 60
+  WorkerDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      RequiresCompatibilities:
+      - FARGATE
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn:
+        Fn::GetAtt: ExecutionRole.Arn
+      ContainerDefinitions:
+      - Name: worker
+        Image:
+          Ref: ImageUri
+        Essential: true
+        Command:
+        - python
+        - -m
+        - agentflow.worker
+        Environment:
+        - Name: DB_HOST
+          Value:
+            Fn::GetAtt: Db.Endpoint.Address
+        - Name: DB_SSLMODE
+          Value: require
+        - Name: REDIS_HOST
+          Value:
+            Fn::GetAtt: Cache.PrimaryEndPoint.Address
+        - Name: REDIS_TLS
+          Value: '1'
+        - Name: STATIC_DIR
+          Value: /app/web
+        Secrets:
+        - Name: DB_PASSWORD
+          ValueFrom:
+            Ref: DbSecret
+        - Name: REDIS_PASSWORD
+          ValueFrom:
+            Ref: RedisSecret
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-group:
+              Ref: Logs
+            awslogs-region:
+              Ref: AWS::Region
+            awslogs-stream-prefix: worker
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Scheme: internet-facing
+      Type: application
+      SecurityGroups:
+      - Ref: LoadBalancerSG
+      Subnets:
+      - Ref: PublicA
+      - Ref: PublicB
+  Target:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId:
+        Ref: Vpc
+      Protocol: HTTP
+      Port: 8000
+      TargetType: ip
+      HealthCheckPath: /api/health
+      Matcher:
+        HttpCode: '200'
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn:
+        Ref: Alb
+      Port: 443
+      Protocol: HTTPS
+      Certificates:
+      - CertificateArn:
+          Ref: CertificateArn
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Target
+  ApiService:
+    Type: AWS::ECS::Service
+    DependsOn: Listener
+    Properties:
+      Cluster:
+        Ref: Cluster
+      TaskDefinition:
+        Ref: ApiDefinition
+      DesiredCount:
+        Ref: ApiDesiredCount
+      LaunchType: FARGATE
+      HealthCheckGracePeriodSeconds: 120
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets:
+          - Ref: PublicA
+          - Ref: PublicB
+          SecurityGroups:
+          - Ref: TaskSG
+      LoadBalancers:
+      - ContainerName: api
+        ContainerPort: 8000
+        TargetGroupArn:
+          Ref: Target
+  WorkerService:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster:
+        Ref: Cluster
+      TaskDefinition:
+        Ref: WorkerDefinition
+      DesiredCount:
+        Ref: WorkerDesiredCount
+      LaunchType: FARGATE
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets:
+          - Ref: PublicA
+          - Ref: PublicB
+          SecurityGroups:
+          - Ref: TaskSG
+  ApiAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Elevated load-balancer target 5xx
+      Namespace: AWS/ApplicationELB
+      MetricName: HTTPCode_Target_5XX_Count
+      Dimensions:
+      - Name: LoadBalancer
+        Value:
+          Fn::GetAtt: Alb.LoadBalancerFullName
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 3
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+Outputs:
+  ClusterName:
+    Value:
+      Ref: Cluster
+  ApiTaskDefinition:
+    Value:
+      Ref: ApiDefinition
+  ApiService:
+    Value:
+      Fn::GetAtt: ApiService.Name
+  WorkerService:
+    Value:
+      Fn::GetAtt: WorkerService.Name
+  LoadBalancerDns:
+    Value:
+      Fn::GetAtt: Alb.DNSName
+  PublicSubnetA:
+    Value:
+      Ref: PublicA
+  PublicSubnetB:
+    Value:
+      Ref: PublicB
+  TaskSecurityGroup:
+    Value:
+      Ref: TaskSG

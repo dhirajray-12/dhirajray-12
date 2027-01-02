@@ -1,0 +1,122 @@
+[
+  [
+    "My card has been charged twice",
+    "KB-103",
+    "billing_review"
+  ],
+  [
+    "Can I get a refund for my subscription?",
+    "KB-101",
+    "billing_review"
+  ],
+  [
+    "I forgot my password and need a reset",
+    "KB-102",
+    "answer_only"
+  ],
+  [
+    "Lost authenticator recovery code",
+    "KB-110",
+    "answer_only"
+  ],
+  [
+    "Where is my parcel tracking?",
+    "KB-104",
+    "answer_only"
+  ],
+  [
+    "Service unavailable with error 503",
+    "KB-105",
+    "answer_only"
+  ],
+  [
+    "I need to downgrade my plan",
+    "KB-106",
+    "answer_only"
+  ],
+  [
+    "Delete my personal data",
+    "KB-107",
+    "privacy_review"
+  ],
+  [
+    "Download a GST invoice copy",
+    "KB-108",
+    "answer_only"
+  ],
+  [
+    "Change delivery address before dispatch",
+    "KB-109",
+    "logistics_review"
+  ],
+  [
+    "My usage quota and rate limit",
+    "KB-111",
+    "answer_only"
+  ],
+  [
+    "Damaged defective item replacement",
+    "KB-112",
+    "answer_only"
+  ],
+  [
+    "How to grow a cactus on Mars",
+    null,
+    "human_escalation"
+  ],
+  [
+    "Explain quantum entanglement",
+    null,
+    "human_escalation"
+  ],
+  [
+    "Reimbursement for my monthly subscription",
+    "KB-101",
+    "billing_review"
+  ],
+  [
+    "Export personal information under GDPR",
+    "KB-107",
+    "privacy_review"
+  ],
+  [
+    "Password reset email spam folder",
+    "KB-102",
+    "answer_only"
+  ],
+  [
+    "Package delayed after dispatch",
+    "KB-104",
+    "answer_only"
+  ],
+  [
+    "Missing tax receipt from billing",
+    "KB-108",
+    "answer_only"
+  ],
+  [
+    "Upgrade plan before credits reset",
+    "KB-111",
+    "answer_only"
+  ],
+  [
+    "The application is down outage status",
+    "KB-105",
+    "answer_only"
+  ],
+  [
+    "Broken item report for replacement",
+    "KB-112",
+    "answer_only"
+  ],
+  [
+    "Translate a poem into Welsh",
+    null,
+    "human_escalation"
+  ],
+  [
+    "Can I cancel the next renewal?",
+    "KB-106",
+    "answer_only"
+  ]
+]
