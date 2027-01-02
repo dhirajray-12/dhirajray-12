@@ -5,7 +5,7 @@
 I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
 **2 years 10 months of professional experience · Available immediately**  
-[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Launch CareerForge AI](https://careerforge-demo-demo.up.railway.app/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
 
 ## Applied AI engineering
 
@@ -28,7 +28,7 @@ Try seven [interactive browser sandboxes](https://dhirajray-12.github.io/dhirajr
 
 | Demo | Explore |
 | --- | --- |
-| CareerForge AI | [Role matching + practice plan](https://dhirajray-12.github.io/dhirajray-12/demos/#careerforge) |
+| CareerForge AI | [Deployed web app](https://careerforge-demo-demo.up.railway.app/) · [No-login sandbox](https://dhirajray-12.github.io/dhirajray-12/demos/#careerforge) |
 | Forex CRM | [Web dashboard](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-web) · [Backend approval](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-api) · [Mobile client](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-mobile) |
 | Relaya | [Webhook queue and retry](https://dhirajray-12.github.io/dhirajray-12/demos/#relaya) |
 | Relaya SDKs | [Local handler playground](https://dhirajray-12.github.io/dhirajray-12/demos/#sdks) |
@@ -36,6 +36,8 @@ Try seven [interactive browser sandboxes](https://dhirajray-12.github.io/dhirajr
 
 
 ### 01 — [CareerForge AI](https://github.com/dhirajray-12/careerforge-ai)
+
+**[Launch the deployed CareerForge AI web app](https://careerforge-demo-demo.up.railway.app/).** Account creation/sign-in is required for the workspace. The demo is hosted on Railway trial credits, so availability may change. The no-login browser sandbox remains available independently.
 
 A shared career workspace for web and mobile. The interesting part is not the chatbot: it is how the application converts resume evidence into practice plans and keeps document answers grounded in cited passages.
 
