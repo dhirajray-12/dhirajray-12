@@ -5,7 +5,7 @@
 I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
 **2 years 10 months of professional experience · Available immediately**  
-[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Launch CareerForge AI](https://careerforge-demo-demo.up.railway.app/) · [Launch AgentFlow AI](https://dhirajray-12.github.io/dhirajray-12/agentflow/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Launch CareerForge AI](https://careerforge-demo-demo.up.railway.app/) · [AgentFlow browser prototype](https://dhirajray-12.github.io/dhirajray-12/agentflow/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
 
 ## Applied AI engineering
 
@@ -13,7 +13,7 @@ I work on the parts of a product where a small mistake becomes a production inci
 
 [Explore the interactive AI case study](https://dhirajray-12.github.io/dhirajray-12/ai/): CareerForge AI demonstrates retrieval-augmented generation, owner-scoped retrieval, structured model integration, LangGraph practice workflows and offline evaluation. The labelled 37-query evaluation measures 96.97% Recall@5 with variant fusion versus 81.82% with raw BM25 on a curated fictional corpus; five deliberately alias-only cases exercise the expansion dictionary. This is retrieval evidence, not a production or model-accuracy benchmark.
 
-**[AgentFlow AI — dedicated full-stack project](https://github.com/dhirajray-12/agentflow-ai)**. React/TypeScript, FastAPI, LangGraph, PostgreSQL + pgvector, Redis Streams, optional Ollama, read-only MCP, persistent evaluation and review inbox, operational telemetry, Docker Compose and AWS CloudFormation. [Architecture](https://github.com/dhirajray-12/agentflow-ai/blob/main/docs/architecture.md) · [Verification](https://github.com/dhirajray-12/agentflow-ai/actions). Local-first full-stack website; AWS infrastructure is not deployed. The public browser prototype above stays independent.
+**[AgentFlow AI — multi-workspace workflow studio](https://github.com/dhirajray-12/agentflow-ai)**. React/TypeScript, FastAPI, LangGraph, PostgreSQL + pgvector, Redis Streams, optional Ollama, read-only MCP, versioned drag-and-drop LangGraph pipelines, workspace-isolated document retrieval, owner/editor/viewer access, expiring invitations, execution and approval audit, persistent evaluation, operational telemetry, Docker Compose and AWS CloudFormation. [Architecture](https://github.com/dhirajray-12/agentflow-ai/blob/main/docs/architecture.md) · [Verification](https://github.com/dhirajray-12/agentflow-ai/actions). Local-first full-stack website; AWS infrastructure is not deployed. The public browser prototype above stays independent.
 
 ## Production engineering
 
