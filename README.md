@@ -5,7 +5,7 @@
 I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
 **2 years 10 months of professional experience · Available immediately**  
-[LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
 
 ## Production engineering
 
@@ -19,6 +19,17 @@ I work on the parts of a product where a small mistake becomes a production inci
 The figures above describe my professional experience, not benchmarks of my public repositories.
 
 ## Engineering portfolio
+
+Try seven [interactive browser sandboxes](https://dhirajray-12.github.io/dhirajray-12/demos/) using fictional data. They are local workflow simulations, not deployments of the production services. No credentials, API keys or payment required.
+
+| Demo | Explore |
+| --- | --- |
+| CareerForge AI | [Role matching + practice plan](https://dhirajray-12.github.io/dhirajray-12/demos/#careerforge) |
+| Forex CRM | [Web dashboard](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-web) · [Backend approval](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-api) · [Mobile client](https://dhirajray-12.github.io/dhirajray-12/demos/#crm-mobile) |
+| Relaya | [Webhook queue and retry](https://dhirajray-12.github.io/dhirajray-12/demos/#relaya) |
+| Relaya SDKs | [Local handler playground](https://dhirajray-12.github.io/dhirajray-12/demos/#sdks) |
+| MarketNest | [Catalog, cart, mock orders](https://dhirajray-12.github.io/dhirajray-12/demos/#marketnest) |
+
 
 ### 01 — [CareerForge AI](https://github.com/dhirajray-12/careerforge-ai)
 
