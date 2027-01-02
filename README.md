@@ -1,137 +1,48 @@
-<a id="top"></a>
-<div align="center">
+# Hi, I'm Dhiraj Kumar (Dhiraj Ray)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1220,100:0f3d3e&height=240&section=header&text=Dhiraj%20Ray&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=I%20build%20systems%20that%20don't%20drop%20messages&descAlignY=56&descSize=20" width="100%" alt="Dhiraj Ray"/>
+**Full Stack Software Engineer | MERN · Node.js · React · TypeScript**
 
-<a href="https://github.com/dhirajray-12">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=14B886&center=true&vCenter=true&width=640&lines=Full-stack+engineer+%E2%80%94+Go+%C2%B7+TypeScript+%C2%B7+React;Webhooks%2C+payments+and+real-time+dashboards;Currently+shipping+Relaya+%E2%9A%A1;If+it+retries%2C+it+should+be+idempotent." alt="typing intro"/>
-</a>
+I build reliable backend services, fast web applications and real-time systems. I have approximately **2 years and 10 months of professional software development experience**, including multi-role trading CRMs, REST APIs, payment workflows and production deployments.
 
-<br/>
+**Open to full-time Full Stack and Backend Developer opportunities · Immediate joiner · India / remote / open to relocation**
 
-<a href="https://www.linkedin.com/in/dhiraj-ray-849084189/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://github.com/dhirajray-12/relaya"><img src="https://img.shields.io/badge/Building-Relaya-14b886?style=for-the-badge&logo=go&logoColor=white" alt="Relaya"/></a>
-<img src="https://komarev.com/ghpvc/?username=dhirajray-12&style=for-the-badge&color=0f3d3e&label=VIEWS" alt="profile views"/>
+[LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Explore my repositories](https://github.com/dhirajray-12?tab=repositories)
 
-</div>
+## Professional experience highlights
 
----
+- Worked on fund-lock and withdrawal-limit workflows with audit trails across **15 live CRM deployments**.
+- Optimized MongoDB queries and aggregation pipelines, bringing selected API response times from approximately **120 ms to 15–20 ms**.
+- Developed secure REST APIs, role-based access, transaction validation, and Socket.IO updates.
+- Implemented background processing with Redis and BullMQ, and reliability patterns such as idempotency, retries and reconciliation.
 
-### `$ whoami`
+These are highlights of my professional work, not benchmark results for the personal repositories below.
 
-```ts
-const dhiraj = {
-  role:       "Full-stack engineer",
-  building:   "Relaya — integration reliability & control platform",
-  shipped:    ["Forex brokerage CRM", "Payment flows (Stripe, Razorpay, Cashfree…)", "Flutter mobile app"],
-  backend:    ["Go", "Node.js", "PostgreSQL"],
-  frontend:   ["React", "TypeScript", "Tailwind", "shadcn/ui"],
-  obsessions: ["idempotency", "retries done right", "fast UIs", "clean dashboards"],
-  openTo:     "collaboration & freelance work",
-};
-```
+## Featured projects
 
----
+| Project | Engineering focus |
+| --- | --- |
+| [CareerForge AI](https://github.com/dhirajray-12/careerforge-ai) | React + TypeScript, Node.js/Express, MongoDB, Redis/BullMQ, optional FastAPI/LangGraph document retrieval and interview practice. [Watch the demos](https://github.com/dhirajray-12/careerforge-ai#watch-the-demos). |
+| [Forex CRM Backend](https://github.com/dhirajray-12/AppBackend) | Node.js, Express, MongoDB, REST APIs, authentication, role-based permissions, payments and MT5 synchronization. |
+| [Forex CRM Frontend](https://github.com/dhirajray-12/crmFrontend) | React, TypeScript, TanStack Query, Socket.IO and multi-role dashboards. |
+| [Relaya](https://github.com/dhirajray-12/relaya) | Go, PostgreSQL and React platform for reliable webhook delivery, retries, deduplication, event inspection and observability. |
+| [Relaya SDKs](https://github.com/dhirajray-12/relaya-sdks) | Multi-language client libraries and CLI with automated tests and release workflows. |
+| [MarketNest](https://github.com/dhirajray-12/MarketNest) | React/TypeScript marketplace with a Spring Boot and MySQL API, seller dashboards and order management. |
 
-### ⚡ What I'm building
+**Also:** [Flutter CRM app](https://github.com/dhirajray-12/App) — a cross-platform client for the CRM ecosystem.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## Technical skills
 
-#### [Relaya](https://github.com/dhirajray-12/relaya)
-**Integration reliability & control platform.**
-Receives webhooks from third-party providers, verifies and stores every event, delivers them with retries, and helps you see and fix what breaks.
+| Area | Technologies |
+| --- | --- |
+| Backend | Node.js, Express.js, REST APIs, WebSockets, BullMQ, Go |
+| Frontend | React.js, TypeScript, JavaScript, Redux Toolkit, TanStack Query, Tailwind CSS |
+| Data | MongoDB, Mongoose, Redis, PostgreSQL, MySQL |
+| Engineering | Authentication, RBAC, background jobs, idempotency, database indexing, automated tests |
+| Deployment | Git, GitHub Actions, Docker, Nginx, PM2 |
+| Additional | Flutter, Dart, Python, FastAPI, LangGraph |
 
-- 🛡️ Webhook gateway with signature checks + dedupe
-- 🔎 Event explorer with search, inspect and replay
-- 📐 Payload contracts that flag provider drift as incidents
-- 🔧 Repair rules, alerts, OAuth connections, proxy & syncs
+## Let's connect
 
-`Go` `PostgreSQL` `React` `WebSocket` `Prometheus`
+I'm interested in building business-critical software with teams that value reliability, maintainability and measurable improvements.
 
-</td>
-<td width="50%" valign="top">
-
-#### [relaya-sdks](https://github.com/dhirajray-12/relaya-sdks)
-**Official client libraries for Relaya.**
-One API, five languages, one release tag.
-
-- 🟢 Node · 🐍 Python · 🐘 PHP · 🐹 Go · ☕ Java
-- ✅ Unit + integration tests against a live stack
-- 🚀 Single `vX.Y.Z` tag publishes all of them
-
-`TypeScript` `Python` `PHP` `Go` `Java`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### [crmFrontend](https://github.com/dhirajray-12/crmFrontend)
-**Multi-role Forex brokerage CRM.**
-Client portal + admin back-office with copy trading, PAMM, IB partners and Stripe deposits.
-
-`React` `TypeScript` `TanStack Query` `Zustand` `Socket.IO`
-
-</td>
-<td width="50%" valign="top">
-
-#### [App](https://github.com/dhirajray-12/App) · [AppBackend](https://github.com/dhirajray-12/AppBackend)
-**The CRM, on mobile — plus the API behind it.**
-Flutter client backed by a Node.js service with real-time updates and Stripe payments.
-
-`Dart` `Flutter` `Node.js` `Express` `MongoDB` `Socket.IO`
-
-</td>
-</tr>
-</table>
-
----
-
-### 🧰 Toolbox
-
-<div align="center">
-
-**Languages**<br/>
-<img src="https://skillicons.dev/icons?i=go,ts,js,dart,python,php,java&perline=7" alt="languages"/>
-
-**Frontend & mobile**<br/>
-<img src="https://skillicons.dev/icons?i=react,vite,tailwind,threejs,flutter,html,css&perline=7" alt="frontend"/>
-
-**Backend, data & ops**<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,postgres,mongodb,docker,prometheus,grafana,githubactions,vercel,git&perline=10" alt="backend and ops"/>
-
-</div>
-
----
-
-### 📈 Activity
-
-<div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=dhirajray-12&show_icons=true&hide_border=true&bg_color=0b1220&title_color=14b886&icon_color=14b886&text_color=c9d1d9&rank_icon=github" alt="GitHub stats"/>
-<img height="165" src="https://github-readme-streak-stats.demolab.com?user=dhirajray-12&hide_border=true&background=0b1220&ring=14b886&fire=14b886&currStreakLabel=14b886&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="streak"/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=dhirajray-12&hide_border=true&area=true&bg_color=0b1220&color=c9d1d9&line=14b886&point=ffffff&title_color=14b886" width="100%" alt="contribution graph"/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dhirajray-12/dhirajray-12/output/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dhirajray-12/dhirajray-12/output/github-snake.svg"/>
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/dhirajray-12/dhirajray-12/output/github-snake-dark.svg"/>
-</picture>
-
-</div>
-
----
-
-<div align="center">
-
-**Building something with webhooks, payments or real-time data? Let's talk.**
-
-<a href="https://www.linkedin.com/in/dhiraj-ray-849084189/"><img src="https://img.shields.io/badge/Say_hi_on_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="#top"><img src="https://img.shields.io/badge/Back_to_top-0b1220?style=flat-square&logo=github&logoColor=14b886" alt="back to top"/></a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:14b886,50:0f3d3e,100:0b1220&height=110&section=footer" width="100%" alt="footer"/>
-
-</div>
+[Contact me on LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/)
