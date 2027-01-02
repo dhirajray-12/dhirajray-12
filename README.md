@@ -67,6 +67,20 @@ Multi-vendor marketplace with separate customer, seller and administrator workfl
 
 [Repository and storefront preview](https://github.com/dhirajray-12/MarketNest#preview)
 
+## Engineering verification
+
+Review the automated checks and their current status directly on GitHub. The scopes below distinguish offline checks from integration and build verification.
+
+| Project | What is verified | Workflow |
+| --- | --- | --- |
+| CareerForge AI | Retrieval benchmark, Python AI tests, API integration | [View CI](https://github.com/dhirajray-12/careerforge-ai/actions/workflows/ai-lab.yml) |
+| CareerForge web and API | Type checks, lint, tests and production build | [View CI](https://github.com/dhirajray-12/careerforge-ai/actions/workflows/ci.yml) |
+| Forex CRM backend | JavaScript syntax and offline middleware regression tests | [View CI](https://github.com/dhirajray-12/AppBackend/actions/workflows/syntax.yml) |
+| Forex CRM web | Live data regression tests and production frontend build | [View CI](https://github.com/dhirajray-12/crmFrontend/actions/workflows/build.yml) |
+| Forex CRM mobile | Dashboard back-navigation widget suite | [View CI](https://github.com/dhirajray-12/App/actions/workflows/widget-checks.yml) |
+| Relaya SDKs | Cross-language SDK test matrix | [View CI](https://github.com/dhirajray-12/relaya-sdks/actions/workflows/test.yml) |
+| MarketNest | Storefront regression tests and production bundle | [View CI](https://github.com/dhirajray-12/MarketNest/actions/workflows/storefront.yml) |
+
 ## Technical toolkit
 
 | Core stack | Engineering practices |
@@ -76,5 +90,5 @@ Multi-vendor marketplace with separate customer, seller and administrator workfl
 | Docker, GitHub Actions, Nginx, PM2 | Build verification, deployments, debugging and performance tuning |
 | Python, FastAPI, LangGraph, Go, Flutter | Integration services, applied AI and cross-platform applications |
 
-**Open to Full Stack, Backend and Software Engineer roles across India and remote.**  
+**Open to Full Stack AI, MERN, Backend and Software Engineer roles across India and remote.**  
 [Connect on LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/)
