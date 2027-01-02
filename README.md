@@ -67,6 +67,15 @@ Multi-vendor marketplace with separate customer, seller and administrator workfl
 
 [Repository and storefront preview](https://github.com/dhirajray-12/MarketNest#preview)
 
+## Performance engineering case studies
+
+| Experiment | Selected local result | Reproduce |
+| --- | --- | --- |
+| CareerForge lexical ranking | 51.377 → 36.064 ms median at 2,400 synthetic passages; identical ranked IDs for 80 scaling queries | [Methodology and source](https://github.com/dhirajray-12/careerforge-ai/blob/main/docs/retrieval-scaling.md) |
+| CRM pagination | 1,196 requests/sec, p95 50.864 ms at 32 local HTTP clients; 2,400 responses validated across all trials | [Methodology and source](https://github.com/dhirajray-12/AppBackend/blob/main/docs/pagination-performance.md) |
+
+These are sample local benchmarks, not production service performance. Retrieval recall decreased on large near-duplicate corpora (60% at 2,400 passages for both methods); the pagination benchmark uses an in-memory database stub.
+
 ## Engineering verification
 
 Review the automated checks and their current status directly on GitHub. The scopes below distinguish offline checks from integration and build verification.
