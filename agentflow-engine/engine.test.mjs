@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {run,retrieve,resolve,evaluate,knowledge,scenarios} from '../docs/agentflow/engine.mjs';
+import {createServer} from './server.mjs';
+test('unique policy IDs and sorted finite retrieval scores',()=>{assert.equal(new Set(knowledge.map(d=>d.id)).size,knowledge.length);let r=retrieve('refund duplicate payment');assert.ok(r.length>0&&r.length<=3);assert.ok(r.every((x,i)=>Number.isFinite(x.score)&&(!i||r[i-1].score>=x.score)));});
+test('blank queries rejected',()=>assert.throws(()=>run('   ')));
+test('case-insensitive deterministic ranking',()=>assert.deepEqual(retrieve('REFUND duplicate'),retrieve('refund DUPLICATE')));
+test('refund paused; no receipt before approval',()=>{const r=run(scenarios[0].query);assert.equal(r.status,'pending');assert.equal(r.receipt,null);assert.equal(r.decision.action,'billing_review');});
+test('review idempotent across both approval and rejection',()=>{const r=run('refund subscription','r1');const accepted=resolve(r,true);assert.equal(accepted.receipt.key,'r1:billing_review');assert.equal(resolve(accepted,true),accepted);assert.equal(resolve(accepted,false),accepted);const rejected=resolve(r,false);assert.equal(rejected.receipt,null);assert.equal(resolve(rejected,true),rejected);});
+test('known answer includes actual source and no action',()=>{const r=run(scenarios[1].query);assert.equal(r.status,'answered');assert.ok(r.answer.includes('['+r.sources[0].id+']'));assert.equal(resolve(r,true),r);});
+test('out-of-domain request abstains',()=>{const r=run('weather on Neptune');assert.equal(r.status,'escalated');assert.equal(r.sources.length,0);});
+test('privacy gate independent of evidence',()=>assert.equal(run('Erase my data').decision.action,'privacy_review'));
+test('trace ordered and contains no extra side-effect events',()=>{const r=run('refund subscription');assert.deepEqual(r.events.map(e=>e.sequence),[1,2,3,4,5]);assert.equal(r.receipt,null);});
+test('curated evaluation regression thresholds',()=>{const r=evaluate();assert.equal(r.rows.length,24);assert.equal(r.recall,1);assert.ok(r.top1>=.95);assert.equal(r.route,1);assert.equal(r.abstention,1);});
+test('HTTP service rejects malformed input, streams ordered events, and resolves once',async t=>{const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>server.close());const base='http://127.0.0.1:'+server.address().port;const post=(path,data,headers={})=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(data)});
+ const home=await fetch(base+'/');assert.equal(home.status,200);assert.match(await home.text(),/AgentFlow AI/);assert.equal((await post('/api/runs',{query:''})).status,400);assert.equal((await post('/api/runs',{query:'test'},{origin:'https://example.org'})).status,403);
+ const stream=await post('/api/runs',{query:'refund subscription'},{accept:'text/event-stream'});assert.equal(stream.status,200);const wire=await stream.text();assert.equal((wire.match(/event: trace/g)||[]).length,5);const item=JSON.parse(wire.split('event: result\ndata: ')[1].trim());assert.equal(item.status,'pending');
+ const review='/api/runs/'+item.id+'/review';const [a,b]=await Promise.all([post(review,{approve:true}).then(r=>r.json()),post(review,{approve:true}).then(r=>r.json())]);assert.deepEqual(a,b);assert.equal(a.events.length,6);assert.equal(a.receipt.mode,'sandbox');assert.equal((await fetch(base+'/api/evaluation')).status,200);
+});
+
+import {draftWithLocalModel} from './model.mjs';
+test('local model cannot replace policy state and invalid citations fall back',async()=>{const answer=run('password reset email');const model='test-double';const stub=async()=>({ok:true,json:async()=>({response:JSON.stringify({answer:'Use the reset link.',citations:['KB-102']})})});const result=await draftWithLocalModel(answer,{model,fetcher:stub});assert.equal(result.mode,'local-model-draft');assert.equal(answer.status,'answered');const invalid=await draftWithLocalModel(answer,{model,fetcher:async()=>({ok:true,json:async()=>({response:'{"answer":"bad","citations":["KB-999"]}'})})});assert.equal(invalid.mode,'extractive');assert.equal((await draftWithLocalModel(run('refund subscription'),{model,fetcher:()=>{throw Error('must not run')}})).mode,'extractive');});

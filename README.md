@@ -5,9 +5,11 @@
 I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
 **2 years 10 months of professional experience · Available immediately**  
-[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Launch CareerForge AI](https://careerforge-demo-demo.up.railway.app/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Launch CareerForge AI](https://careerforge-demo-demo.up.railway.app/) · [Launch AgentFlow AI](https://dhirajray-12.github.io/dhirajray-12/agentflow/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
 
 ## Applied AI engineering
+
+**[AgentFlow AI — live support automation website](https://dhirajray-12.github.io/dhirajray-12/agentflow/)**: evidence retrieval, independent policy routing, approval idempotency, JSON trace export and measured evaluation. The browser workflow runs without an API key or login. The 24-case curated evaluation measures 100% Recall@3 (21/21), 95.2% top-1 (20/21) and 100% routing (24/24). These are fictional regression cases, not production or LLM quality results. The optional local Node HTTP/SSE backend and local-model draft adapter are documented in [the implementation](/agentflow-engine). The hosted site uses extractive responses, not a live LLM.
 
 [Explore the interactive AI case study](https://dhirajray-12.github.io/dhirajray-12/ai/): CareerForge AI demonstrates retrieval-augmented generation, owner-scoped retrieval, structured model integration, LangGraph practice workflows and offline evaluation. The labelled 37-query evaluation measures 96.97% Recall@5 with variant fusion versus 81.82% with raw BM25 on a curated fictional corpus; five deliberately alias-only cases exercise the expansion dictionary. This is retrieval evidence, not a production or model-accuracy benchmark.
 

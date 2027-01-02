@@ -1,0 +1,29 @@
+import {run,resolve,scenarios,evaluate} from './engine.mjs';
+const $=s=>document.querySelector(s), node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+let records=[],active=null,report=evaluate();
+try{const raw=JSON.parse(sessionStorage.getItem('agentflow:v1')||'[]');if(Array.isArray(raw))records=raw.filter(r=>r&&typeof r.id==='string'&&Array.isArray(r.events)&&Array.isArray(r.sources)&&r.decision).slice(0,15);}catch{}
+function save(){try{sessionStorage.setItem('agentflow:v1',JSON.stringify(records));}catch{}}
+const fmt=n=>(n*100).toFixed(n===1?0:1)+'%';
+const tags=(t,warning=false)=>node('span','tag'+(warning?' warning':''),t);
+function render(){
+ const el=$('#result'), trace=$('#trace');el.replaceChildren();trace.replaceChildren();
+ if(!active){const empty=node('div','empty');empty.append(node('span','','◇'),node('h3','','Start with an example.'),node('p','','Inspect the retrieved evidence, policy decision, cited answer and approval receipt.'));el.append(empty);trace.append(node('p','note','Workflow events will appear here.'));$('#run-id').textContent='Awaiting run';$('#trace-count').textContent='0 events';$('#export').disabled=true;renderHistory();return;}
+ $('#run-id').textContent=active.id;$('#trace-count').textContent=active.events.length+' events';$('#export').disabled=false;
+ el.append(tags(active.status.toUpperCase().replace('_',' '),active.status==='pending'||active.status==='rejected'),node('h3','',active.decision.action.replaceAll('_',' ')),node('p','note',active.decision.reason),node('p','answer',active.answer),node('h3','','Retrieved evidence'));
+ if(!active.sources.length)el.append(node('p','note','No eligible passages.'));
+ active.sources.forEach(s=>{const d=node('details','source-card');const summary=node('summary','',s.id+' · '+s.title);summary.append(node('span','',s.score.toFixed(2)));d.append(summary,node('p','',s.body));el.append(d);});
+ if(active.status==='pending'){
+  const r=node('div','review');r.append(node('b','','Human approval required'),node('p','','Approving records a synthetic specialist review task. It does not issue a refund, change an address, delete data, or contact a real customer.'));
+  const buttons=node('div','review-actions');for(const [label,accept] of [['Approve sandbox task',true],['Reject',false]]){const b=node('button',accept?'primary':'secondary',label);b.onclick=()=>{const id=active.id;active=resolve(active,accept);records=records.map(x=>x.id===id?active:x);save();render();};buttons.append(b);}r.append(buttons);el.append(r);
+ }else if(active.receipt){const r=node('div','review');r.append(node('b','','Local review receipt'),node('p','',active.receipt.result),node('p','mono',active.receipt.key));el.append(r);}
+ for(const event of active.events){const item=node('div','event');const head=node('div');head.append(node('b','',event.stage),node('time','',event.ms===null?'review':event.ms+' ms'));item.append(head,node('p','',event.detail));trace.append(item);}
+ renderHistory();
+}
+function renderHistory(){const h=$('#history');h.replaceChildren();if(!records.length){h.append(node('p','note','No requests yet.'));return;}records.forEach(r=>{const row=node('div','history-row'),b=node('button','',r.query);b.onclick=()=>{active=r;$('#query').value=r.query;render();};row.append(node('span','mono muted',r.id),b,tags(r.status,r.status==='pending'));h.append(row);});}
+scenarios.forEach((s,i)=>{let b=node('button','scenario');b.type='button';b.setAttribute('aria-pressed','false');b.append(node('strong','',s.name),node('small','',s.subtitle));b.onclick=()=>{$('#scenarios').querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#query').value=s.query;};$('#scenarios').append(b);});
+$('#request').onsubmit=e=>{e.preventDefault();try{active=run($('#query').value);records=[active,...records].slice(0,15);save();render();}catch(err){$('#query').setCustomValidity(err.message);$('#query').reportValidity();}};
+$('#query').oninput=()=>$('#query').setCustomValidity('');
+$('#reset').onclick=()=>{records=[];active=null;save();$('#query').value='';$('#query').setCustomValidity('');$('#scenarios').querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed','false'));render();};
+$('#export').onclick=()=>{if(!active)return;const url=URL.createObjectURL(new Blob([JSON.stringify(active,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download=active.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function evalRender(){for(const [id,val] of [['m-recall',report.recall],['m-route',report.route],['m-abstain',report.abstention]])$('#'+id).textContent=fmt(val);const bars=$('#bars');bars.replaceChildren();for(const [label,val] of [['Recall@3',report.recall],['Top-1 accuracy',report.top1],['Policy routing',report.route],['Out-of-scope abstention',report.abstention]]){const r=node('div','bar-row'),h=node('div'),bar=node('div','bar'),fill=node('i');h.append(node('span','',label),node('strong','',fmt(val)));fill.style.width=val*100+'%';bar.append(fill);r.append(h,bar);bars.append(r);}const filter=$('#filter').value;const list=$('#case-list');list.replaceChildren();for(const r of report.rows.filter(r=>filter==='all'||filter==='miss'&&r.expected&&r.rank!==1||filter==='abstain'&&!r.expected)){const item=node('div','case-row'),info=node('div');info.append(node('b','',r.query),node('small','',r.expected?'Expected '+r.expected+' · actual '+(r.actual||'none')+' · rank '+(r.rank||'miss'):'Expected escalation · '+r.actualAction));item.append(info,tags(r.hit&&r.route?(r.expected&&r.rank!==1?'TOP-3':'PASS'):'FAIL',!r.hit||!r.route||!!r.expected&&r.rank!==1));list.append(item);}}
+$('#eval').onclick=()=>{report=evaluate();evalRender();};$('#filter').onchange=evalRender;render();evalRender();
