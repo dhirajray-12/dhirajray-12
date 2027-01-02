@@ -1,48 +1,65 @@
-# Hi, I'm Dhiraj Kumar (Dhiraj Ray)
+# Dhiraj Kumar (Dhiraj Ray)
 
-**Full Stack Software Engineer | MERN · Node.js · React · TypeScript**
+**Full Stack Software Engineer · Node.js / React / TypeScript**
 
-I build reliable backend services, fast web applications and real-time systems. I have approximately **2 years and 10 months of professional software development experience**, including multi-role trading CRMs, REST APIs, payment workflows and production deployments.
+I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
-**Open to full-time Full Stack and Backend Developer opportunities · Immediate joiner · India / remote / open to relocation**
+**2 years 10 months of professional experience · Available immediately**  
+[LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
 
-[LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Explore my repositories](https://github.com/dhirajray-12?tab=repositories)
+## Production engineering
 
-## Professional experience highlights
+| Problem | Engineering approach | Reported outcome |
+| --- | --- | --- |
+| Protecting customer funds | Withdrawal caps, fund locks and auditable approval workflows | Used across 15 live CRM deployments |
+| Slow API responses | MongoDB aggregation and compound-index optimization | Selected endpoints improved from ~120 ms to 15–20 ms |
+| Stale trading-account balances | Socket.IO / MT5 synchronization with scheduled fallback | More responsive account updates |
+| Duplicate transactions and unreliable jobs | Idempotency, atomic database operations, Redis/BullMQ workers and retries | More reliable transaction and background processing |
 
-- Worked on fund-lock and withdrawal-limit workflows with audit trails across **15 live CRM deployments**.
-- Optimized MongoDB queries and aggregation pipelines, bringing selected API response times from approximately **120 ms to 15–20 ms**.
-- Developed secure REST APIs, role-based access, transaction validation, and Socket.IO updates.
-- Implemented background processing with Redis and BullMQ, and reliability patterns such as idempotency, retries and reconciliation.
+The figures above describe my professional experience, not benchmarks of my public repositories.
 
-These are highlights of my professional work, not benchmark results for the personal repositories below.
+## Engineering portfolio
 
-## Featured projects
+### 01 — [CareerForge AI](https://github.com/dhirajray-12/careerforge-ai)
 
-| Project | Engineering focus |
+A shared career workspace for web and mobile. The interesting part is not the chatbot: it is how the application converts resume evidence into practice plans and keeps document answers grounded in cited passages.
+
+- React/TypeScript client and Flutter app share a Node.js REST API and validation contracts.
+- MongoDB stores application data; Redis/BullMQ handles background tasks.
+- Optional FastAPI/LangGraph service ranks passages and builds practice plans while the API controls document ownership and validation.
+
+[Watch the two short demos](https://github.com/dhirajray-12/careerforge-ai#watch-the-demos) · [Architecture](https://github.com/dhirajray-12/careerforge-ai#architecture) · [Verification](https://github.com/dhirajray-12/careerforge-ai/actions)
+
+### 02 — [Forex CRM suite](https://github.com/dhirajray-12/AppBackend)
+
+A multi-role brokerage system with separate client, admin, agent and super-admin capabilities. Backend responsibilities include account synchronization, permission-aware workflows, transfers, commissions, support and payment integrations.
+
+- **Backend:** Express, MongoDB, Socket.IO, background synchronization and audit-oriented workflows.
+- **Frontend:** React/TypeScript dashboards, TanStack Query, live account events and role-specific navigation.
+- **Mobile:** Flutter client using the shared CRM API.
+
+[Backend code](https://github.com/dhirajray-12/AppBackend) · [Frontend code](https://github.com/dhirajray-12/crmFrontend) · [Mobile app](https://github.com/dhirajray-12/App) · [Frontend build checks](https://github.com/dhirajray-12/crmFrontend/actions)
+
+### 03 — [Relaya](https://github.com/dhirajray-12/relaya) and [SDKs](https://github.com/dhirajray-12/relaya-sdks)
+
+An integration platform designed around failure recovery: webhook events are verified, persisted, queued for delivery, inspected and replayed. PostgreSQL tracks delivery work; Go workers handle retries; the React dashboard helps operators understand an event's lifecycle.
+
+[Platform](https://github.com/dhirajray-12/relaya) · [SDKs and CLI](https://github.com/dhirajray-12/relaya-sdks) · [SDK test runs](https://github.com/dhirajray-12/relaya-sdks/actions)
+
+### 04 — [MarketNest](https://github.com/dhirajray-12/MarketNest)
+
+Multi-vendor marketplace with separate customer, seller and administrator workflows. React/TypeScript connects to a Spring Boot service backed by MySQL. Includes catalog management, order workflows and payment integrations.
+
+[Repository and storefront preview](https://github.com/dhirajray-12/MarketNest#preview)
+
+## Technical toolkit
+
+| Core stack | Engineering practices |
 | --- | --- |
-| [CareerForge AI](https://github.com/dhirajray-12/careerforge-ai) | React + TypeScript, Node.js/Express, MongoDB, Redis/BullMQ, optional FastAPI/LangGraph document retrieval and interview practice. [Watch the demos](https://github.com/dhirajray-12/careerforge-ai#watch-the-demos). |
-| [Forex CRM Backend](https://github.com/dhirajray-12/AppBackend) | Node.js, Express, MongoDB, REST APIs, authentication, role-based permissions, payments and MT5 synchronization. |
-| [Forex CRM Frontend](https://github.com/dhirajray-12/crmFrontend) | React, TypeScript, TanStack Query, Socket.IO and multi-role dashboards. |
-| [Relaya](https://github.com/dhirajray-12/relaya) | Go, PostgreSQL and React platform for reliable webhook delivery, retries, deduplication, event inspection and observability. |
-| [Relaya SDKs](https://github.com/dhirajray-12/relaya-sdks) | Multi-language client libraries and CLI with automated tests and release workflows. |
-| [MarketNest](https://github.com/dhirajray-12/MarketNest) | React/TypeScript marketplace with a Spring Boot and MySQL API, seller dashboards and order management. |
+| Node.js, Express, React, TypeScript, JavaScript | REST API design, WebSockets, role-based access |
+| MongoDB, Redis, PostgreSQL, MySQL | Query optimization, indexing, background jobs, idempotency |
+| Docker, GitHub Actions, Nginx, PM2 | Build verification, deployments, debugging and performance tuning |
+| Python, FastAPI, LangGraph, Go, Flutter | Integration services, applied AI and cross-platform applications |
 
-**Also:** [Flutter CRM app](https://github.com/dhirajray-12/App) — a cross-platform client for the CRM ecosystem.
-
-## Technical skills
-
-| Area | Technologies |
-| --- | --- |
-| Backend | Node.js, Express.js, REST APIs, WebSockets, BullMQ, Go |
-| Frontend | React.js, TypeScript, JavaScript, Redux Toolkit, TanStack Query, Tailwind CSS |
-| Data | MongoDB, Mongoose, Redis, PostgreSQL, MySQL |
-| Engineering | Authentication, RBAC, background jobs, idempotency, database indexing, automated tests |
-| Deployment | Git, GitHub Actions, Docker, Nginx, PM2 |
-| Additional | Flutter, Dart, Python, FastAPI, LangGraph |
-
-## Let's connect
-
-I'm interested in building business-critical software with teams that value reliability, maintainability and measurable improvements.
-
-[Contact me on LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/)
+**Open to Full Stack, Backend and Software Engineer roles across India and remote.**  
+[Connect on LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/)
