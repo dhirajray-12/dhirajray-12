@@ -1,0 +1,540 @@
+{
+  "corpus_passages": 24,
+  "queries": 37,
+  "relevant_queries": 33,
+  "empty_queries": 4,
+  "baseline_bm25": {
+    "recall_at_5": 0.8182,
+    "mrr_at_12": 0.803,
+    "empty_retrieval_rate": 1
+  },
+  "query_variant_fusion": {
+    "recall_at_5": 0.9697,
+    "mrr_at_12": 0.9545,
+    "empty_retrieval_rate": 1
+  },
+  "alias_only_queries": 5,
+  "passages": {
+    "release": "Production releases require passing automated tests and approval from a second engineer. Rollback restores the last verified artifact.",
+    "release-notes": "The product team drafts release notes and publishes a changelog on Friday. Product announcements do not approve deployment.",
+    "worker": "The Redis background worker consumes BullMQ tasks and retries transient failures with exponential backoff. Permanent failures are recorded.",
+    "queue": "The customer support queue schedules ticket assignment by priority. Staff can manually reassign open tickets.",
+    "database": "PostgreSQL stores order records. Compound indexes support lookups by customer and creation date. Query plans show index usage.",
+    "analytics": "The analytics team exports daily summaries as CSV. Dashboards refresh each morning using a scheduled report.",
+    "typescript": "The TypeScript package defines request and response contracts shared by the React client and the Node.js API.",
+    "javascript": "JavaScript utilities format date labels in the storefront. These functions are intentionally independent of browser state.",
+    "kubernetes": "Kubernetes readiness probes prevent traffic reaching unready containers. Liveness probes restart unhealthy processes.",
+    "containers": "Docker images package the API dependencies. Compose starts local test services on the developer machine.",
+    "document-ownership": "Every document retrieval is scoped to records owned by the signed-in account. A deleted revision cannot appear in new citations.",
+    "document-export": "The export service packages account documents and conversation history for the account owner. Downloads are generated asynchronously.",
+    "citations": "Retrieval augmented generation answers must cite selected source passages. When no evidence supports an answer, the application abstains.",
+    "practice": "Interview practice plans use job match evidence to propose gap-specific exercises and a review rubric. The workflow does not submit applications.",
+    "model-gateway": "Structured generation routes to configured model providers. Transient failures trigger bounded retries and failover. A circuit breaker pauses repeatedly failing providers.",
+    "cost": "The model gateway records token counts, configured prices, latency and prompt version. Missing prices produce unknown cost instead of a fabricated number.",
+    "cache": "An optional in-memory response cache uses the owner scope, provider settings, prompt version and excerpts as part of its identity.",
+    "market": "The marketplace customer can add products to a shopping cart, place an order and see the order status in the account.",
+    "seller": "The seller dashboard lists pending orders. Sellers mark fulfilled orders after preparing delivery.",
+    "webhook": "Webhook intake acknowledges an event after durable storage. Delivery attempts are recorded, and failed deliveries can be retried or replayed.",
+    "event-keys": "A stable idempotency key identifies the same event across retries. Consumers use it to avoid applying an action twice.",
+    "mobile": "The Flutter client shares application records with the React web interface through the Express API.",
+    "security": "Session refresh uses a separate refresh token. Device revocation invalidates that session without changing account data.",
+    "billing": "The billing dashboard displays invoices and subscription history. Administrators can view tax amounts and payment status."
+  },
+  "cases": [
+    {
+      "question": "release checks before deployment",
+      "expected": [
+        "release"
+      ],
+      "bm25": [
+        "release-notes"
+      ],
+      "fusion": [
+        "release-notes"
+      ]
+    },
+    {
+      "question": "rollback verified artifact",
+      "expected": [
+        "release"
+      ],
+      "bm25": [
+        "release"
+      ],
+      "fusion": [
+        "release"
+      ]
+    },
+    {
+      "question": "Redis retries backoff",
+      "expected": [
+        "worker"
+      ],
+      "bm25": [
+        "worker",
+        "event-keys",
+        "model-gateway"
+      ],
+      "fusion": [
+        "worker",
+        "event-keys",
+        "model-gateway"
+      ]
+    },
+    {
+      "question": "ticket reassignment priority",
+      "expected": [
+        "queue"
+      ],
+      "bm25": [
+        "queue"
+      ],
+      "fusion": [
+        "queue"
+      ]
+    },
+    {
+      "question": "postgres compound index query plans",
+      "expected": [
+        "database"
+      ],
+      "bm25": [
+        "database",
+        "practice"
+      ],
+      "fusion": [
+        "database",
+        "practice"
+      ]
+    },
+    {
+      "question": "TS shared request response contracts",
+      "expected": [
+        "typescript"
+      ],
+      "bm25": [
+        "typescript",
+        "cache"
+      ],
+      "fusion": [
+        "typescript",
+        "cache"
+      ]
+    },
+    {
+      "question": "JS utilities format labels",
+      "expected": [
+        "javascript"
+      ],
+      "bm25": [
+        "javascript"
+      ],
+      "fusion": [
+        "javascript"
+      ]
+    },
+    {
+      "question": "k8s readiness probes",
+      "expected": [
+        "kubernetes"
+      ],
+      "bm25": [
+        "kubernetes"
+      ],
+      "fusion": [
+        "kubernetes"
+      ]
+    },
+    {
+      "question": "Docker local service images",
+      "expected": [
+        "containers"
+      ],
+      "bm25": [
+        "containers",
+        "document-export"
+      ],
+      "fusion": [
+        "containers",
+        "document-export"
+      ]
+    },
+    {
+      "question": "owner scoped retrieval deleted revision",
+      "expected": [
+        "document-ownership"
+      ],
+      "bm25": [
+        "document-ownership",
+        "document-export",
+        "citations",
+        "cache"
+      ],
+      "fusion": [
+        "document-ownership",
+        "document-export",
+        "citations",
+        "cache"
+      ]
+    },
+    {
+      "question": "RAG source citations and abstention",
+      "expected": [
+        "citations"
+      ],
+      "bm25": [
+        "document-ownership",
+        "citations"
+      ],
+      "fusion": [
+        "document-ownership",
+        "citations",
+        "model-gateway"
+      ]
+    },
+    {
+      "question": "gap exercises interview practice rubric",
+      "expected": [
+        "practice"
+      ],
+      "bm25": [
+        "practice"
+      ],
+      "fusion": [
+        "practice"
+      ]
+    },
+    {
+      "question": "model provider circuit breaker",
+      "expected": [
+        "model-gateway"
+      ],
+      "bm25": [
+        "model-gateway",
+        "cache",
+        "cost"
+      ],
+      "fusion": [
+        "model-gateway",
+        "cache",
+        "cost"
+      ]
+    },
+    {
+      "question": "token counts prices prompt version",
+      "expected": [
+        "cost"
+      ],
+      "bm25": [
+        "cost",
+        "cache",
+        "security"
+      ],
+      "fusion": [
+        "cost",
+        "cache",
+        "security"
+      ]
+    },
+    {
+      "question": "cache owner scope provider settings",
+      "expected": [
+        "cache"
+      ],
+      "bm25": [
+        "cache",
+        "document-export"
+      ],
+      "fusion": [
+        "cache",
+        "document-export"
+      ]
+    },
+    {
+      "question": "order in shopping cart",
+      "expected": [
+        "market"
+      ],
+      "bm25": [
+        "market",
+        "database"
+      ],
+      "fusion": [
+        "market",
+        "database"
+      ]
+    },
+    {
+      "question": "seller fulfilled orders",
+      "expected": [
+        "seller"
+      ],
+      "bm25": [
+        "seller"
+      ],
+      "fusion": [
+        "seller"
+      ]
+    },
+    {
+      "question": "durable webhook replay",
+      "expected": [
+        "webhook"
+      ],
+      "bm25": [
+        "webhook"
+      ],
+      "fusion": [
+        "webhook"
+      ]
+    },
+    {
+      "question": "stable event identity retries",
+      "expected": [
+        "event-keys"
+      ],
+      "bm25": [
+        "event-keys",
+        "cache",
+        "webhook",
+        "worker",
+        "model-gateway"
+      ],
+      "fusion": [
+        "event-keys",
+        "cache",
+        "webhook",
+        "worker",
+        "model-gateway"
+      ]
+    },
+    {
+      "question": "Flutter shared application records",
+      "expected": [
+        "mobile"
+      ],
+      "bm25": [
+        "mobile",
+        "typescript",
+        "citations",
+        "document-ownership",
+        "database",
+        "cost"
+      ],
+      "fusion": [
+        "mobile",
+        "typescript",
+        "citations",
+        "document-ownership",
+        "database",
+        "cost"
+      ]
+    },
+    {
+      "question": "device revocation refresh token",
+      "expected": [
+        "security"
+      ],
+      "bm25": [
+        "security",
+        "analytics",
+        "cost"
+      ],
+      "fusion": [
+        "security",
+        "analytics",
+        "cost"
+      ]
+    },
+    {
+      "question": "billing invoices subscription",
+      "expected": [
+        "billing"
+      ],
+      "bm25": [
+        "billing"
+      ],
+      "fusion": [
+        "billing"
+      ]
+    },
+    {
+      "question": "release notes changelog Friday",
+      "expected": [
+        "release-notes"
+      ],
+      "bm25": [
+        "release-notes"
+      ],
+      "fusion": [
+        "release-notes"
+      ]
+    },
+    {
+      "question": "CSV daily summaries",
+      "expected": [
+        "analytics"
+      ],
+      "bm25": [
+        "analytics"
+      ],
+      "fusion": [
+        "analytics"
+      ]
+    },
+    {
+      "question": "model gateway retries and token counts",
+      "expected": [
+        "model-gateway",
+        "cost"
+      ],
+      "bm25": [
+        "cost",
+        "model-gateway",
+        "security",
+        "worker",
+        "event-keys"
+      ],
+      "fusion": [
+        "cost",
+        "model-gateway",
+        "security",
+        "worker",
+        "event-keys"
+      ]
+    },
+    {
+      "question": "webhook replay and idempotency key",
+      "expected": [
+        "webhook",
+        "event-keys"
+      ],
+      "bm25": [
+        "event-keys",
+        "webhook"
+      ],
+      "fusion": [
+        "event-keys",
+        "webhook"
+      ]
+    },
+    {
+      "question": "React client and Flutter client shared records",
+      "expected": [
+        "mobile",
+        "typescript"
+      ],
+      "bm25": [
+        "mobile",
+        "typescript",
+        "document-ownership",
+        "database",
+        "cost"
+      ],
+      "fusion": [
+        "mobile",
+        "typescript",
+        "document-ownership",
+        "database",
+        "cost"
+      ]
+    },
+    {
+      "question": "document retrieval and account export",
+      "expected": [
+        "document-ownership",
+        "document-export"
+      ],
+      "bm25": [
+        "document-ownership",
+        "document-export",
+        "citations",
+        "market",
+        "security"
+      ],
+      "fusion": [
+        "document-ownership",
+        "document-export",
+        "citations",
+        "market",
+        "security"
+      ]
+    },
+    {
+      "question": "TS",
+      "expected": [
+        "typescript"
+      ],
+      "bm25": [],
+      "fusion": [
+        "typescript"
+      ]
+    },
+    {
+      "question": "JS",
+      "expected": [
+        "javascript"
+      ],
+      "bm25": [],
+      "fusion": [
+        "javascript"
+      ]
+    },
+    {
+      "question": "k8s",
+      "expected": [
+        "kubernetes"
+      ],
+      "bm25": [],
+      "fusion": [
+        "kubernetes"
+      ]
+    },
+    {
+      "question": "postgres",
+      "expected": [
+        "database"
+      ],
+      "bm25": [],
+      "fusion": [
+        "database"
+      ]
+    },
+    {
+      "question": "RAG",
+      "expected": [
+        "citations"
+      ],
+      "bm25": [],
+      "fusion": [
+        "citations",
+        "document-ownership",
+        "model-gateway"
+      ]
+    },
+    {
+      "question": "photosynthesis chlorophyll",
+      "expected": [],
+      "bm25": [],
+      "fusion": []
+    },
+    {
+      "question": "paleolithic archaeology",
+      "expected": [],
+      "bm25": [],
+      "fusion": []
+    },
+    {
+      "question": "volcanology seismograph",
+      "expected": [],
+      "bm25": [],
+      "fusion": []
+    },
+    {
+      "question": "ballet choreography",
+      "expected": [],
+      "bm25": [],
+      "fusion": []
+    }
+  ]
+}

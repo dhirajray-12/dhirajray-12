@@ -1,11 +1,15 @@
 # Dhiraj Kumar (Dhiraj Ray)
 
-**Full Stack Software Engineer · Node.js / React / TypeScript**
+**Full Stack AI / MERN Engineer · Node.js / React / TypeScript / Python**
 
 I work on the parts of a product where a small mistake becomes a production incident: financial transactions, real-time account balances, external integrations, database performance and background processing.
 
 **2 years 10 months of professional experience · Available immediately**  
-[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+[Live portfolio](https://dhirajray-12.github.io/dhirajray-12/) · [Interactive demos](https://dhirajray-12.github.io/dhirajray-12/demos/) · [AI engineering case study](https://dhirajray-12.github.io/dhirajray-12/ai/) · [LinkedIn](https://www.linkedin.com/in/dhiraj-ray-849084189/) · [Projects](#engineering-portfolio)
+
+## Applied AI engineering
+
+[Explore the interactive AI case study](https://dhirajray-12.github.io/dhirajray-12/ai/): CareerForge AI demonstrates retrieval-augmented generation, owner-scoped retrieval, structured model integration, LangGraph practice workflows and offline evaluation. The labelled 37-query evaluation measures 96.97% Recall@5 with variant fusion versus 81.82% with raw BM25 on a curated fictional corpus; five deliberately alias-only cases exercise the expansion dictionary. This is retrieval evidence, not a production or model-accuracy benchmark.
 
 ## Production engineering
 
