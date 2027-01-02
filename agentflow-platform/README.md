@@ -1,3 +1,5 @@
+> **Archived reference snapshot:** Active development and verification now live in [the standalone AgentFlow AI repository](https://github.com/dhirajray-12/agentflow-ai). The public prototype remains independent.
+
 # AgentFlow AI — full-stack website (v2)
 
 A local, browser-only support operations platform. This implementation is deliberately separate from the original public no-login browser sandbox. **No new deployment has been created and no paid account or API key is required.**
